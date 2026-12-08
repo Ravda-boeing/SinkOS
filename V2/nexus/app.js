@@ -2,9 +2,9 @@
 
 // ─── Supabase Config ──────────────────────────────────────────────────────────
 const SUPABASE_URL = "https://okknkixdbjsnqrwlfgzn.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ra25raXhkYmpzbnFyd2xmZ3puIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NzgwNzQsImV4cCI6MjA5ODE1NDA3NH0.L2QDUnez8KjIM8yg9cB9cs-tTq6nedk3CCpuJBjWBEg";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Axc0hmKuwVwVWD7tyIwKA_mZr7QJst";
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 let currentAccessToken = null;
 

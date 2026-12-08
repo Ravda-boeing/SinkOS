@@ -377,12 +377,12 @@ html[data-sink-accent]{--accent:var(--sink-accent)}
 // ---- CONFIG: fill these in to match your SinkOS Supabase project ----
 const CONFIG = {
   SUPABASE_URL: "https://okknkixdbjsnqrwlfgzn.supabase.co",
-  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ra25raXhkYmpzbnFyd2xmZ3puIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NzgwNzQsImV4cCI6MjA5ODE1NDA3NH0.L2QDUnez8KjIM8yg9cB9cs-tTq6nedk3CCpuJBjWBEg",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_0Axc0hmKuwVwVWD7tyIwKA_mZr7QJst",
   SINKOS_AUTH_BASE: "https://ravda-boeing.github.io/SinkOSAuth/",
   STORAGE_BUCKET: "presentation-assets"
 };
 
-const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_PUBLISHABLE_KEY);
 
 let currentUser = null;
 let deck = null;          // { id, title, slides: [...] } — currently open presentation
