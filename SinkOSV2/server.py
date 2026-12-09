@@ -53,8 +53,20 @@ LIVE_VOICES = {
 LIVE_VOICE_DEFAULT = os.environ.get("NEXUS_LIVE_VOICE", "").strip() or None
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL")
-SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY")
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
+# Secret key (sb_secret_...) replaces the legacy service_role JWT — Supabase is
+# deprecating anon/service_role keys and create_client() takes either format
+# transparently, so this is the only line that needed to change. The fallback to
+# SUPABASE_SERVICE_KEY is just so this doesn't hard-break if Render's env var
+# hasn't been renamed yet on a given deploy — drop the fallback once every
+# service's Render env is confirmed on SUPABASE_SECRET_KEY.
+SUPABASE_SECRET_KEY = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_KEY")
+if not SUPABASE_SECRET_KEY:
+    raise RuntimeError(
+        "Missing SUPABASE_SECRET_KEY (or legacy SUPABASE_SERVICE_KEY) env var. "
+        "Generate a secret key under Settings > API Keys on the Supabase dashboard "
+        "and set it on this Render service."
+    )
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_SECRET_KEY)
 
 BASE_PROMPT = (
     "You are Nexus — the resident intelligence of SinkOS, a browser-based "
