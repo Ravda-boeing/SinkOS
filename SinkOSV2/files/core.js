@@ -19,11 +19,10 @@
 // SUPABASE SETUP
 // ============================================================
 
-const SUPABASE_URL = "https://okknkixdbjsnqrwlfgzn.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_0Axc0hmKuwVwVWD7tyIwKA_mZr7QJst";
+const SUPABASE_URL = window.SINKOS_CONFIG.SUPABASE_URL;
+const SUPABASE_ANON_KEY = window.SINKOS_CONFIG.SUPABASE_PUBLISHABLE_KEY;
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const SINKOS_AUTH_BASE = "https://ravda-boeing.github.io/SinkOSAuth";
 
 // ============================================================

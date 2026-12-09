@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="sinkos-theme.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sink Writer — Sink OS V2</title>
@@ -755,11 +754,6 @@
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; border: 3px solid transparent; background-clip: padding-box; }
     ::-webkit-scrollbar-track { background: transparent; }
   </style>
-<style id="sink-theme-map">
-/* SinkOS shared theme (see sinkos-theme.js). The document page itself (--page-bg / --page-text) is left alone. */
-html[data-sink-theme]{--bg:var(--sink-bg2);--surface:var(--sink-surface);--surface-soft:var(--sink-surface-2);--border:var(--sink-line);--text:var(--sink-text);--muted:var(--sink-muted);--titlebar-bg:var(--sink-surface);--toolbar-bg:var(--sink-surface);--ribbon-bg:var(--sink-surface-2);--status-bg:var(--sink-surface)}
-html[data-sink-accent]{--accent:var(--sink-accent);--accent-hover:color-mix(in srgb,var(--sink-accent) 82%,#000);--accent-soft:color-mix(in srgb,var(--sink-accent) 14%,var(--sink-surface,#fff))}
-</style>
 </head>
 <body data-theme="light">
 
@@ -1101,12 +1095,13 @@ html[data-sink-accent]{--accent:var(--sink-accent);--accent-hover:color-mix(in s
   <script src="https://cdn.jsdelivr.net/npm/html-docx-js/dist/html-docx.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-  <script>
+  <script src="config.js"></script>
+<script>
     // ---------------------------------------------------------------
     // Supabase setup — same project as SinkOSAuth / Chat / Calls / Nexus
     // ---------------------------------------------------------------
-    const SUPABASE_URL = "https://okknkixdbjsnqrwlfgzn.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0Axc0hmKuwVwVWD7tyIwKA_mZr7QJst";
+    const SUPABASE_URL = window.SINKOS_CONFIG.SUPABASE_URL;
+    const SUPABASE_ANON_KEY = window.SINKOS_CONFIG.SUPABASE_PUBLISHABLE_KEY;
     const SINKOS_AUTH_URL = "https://ravda-boeing.github.io/SinkOSAuth/index.html";
     const DOCS_BUCKET = "user-documents";
 
@@ -1116,7 +1111,7 @@ html[data-sink-accent]{--accent:var(--sink-accent);--accent-hover:color-mix(in s
       txt: "text/plain"
     };
 
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     SinkOSSecurity.init(sb);
 
     let currentUser = null;

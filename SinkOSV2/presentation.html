@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="sinkos-theme.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Sink Slides — SinkOS</title>
@@ -299,11 +298,6 @@
 
   input[type=file]{ display:none; }
 </style>
-<style id="sink-theme-map">
-/* SinkOS shared theme (see sinkos-theme.js). Slide content itself is left alone. */
-html[data-sink-theme]{--bg:var(--sink-bg2);--bg-2:var(--sink-bg1);--panel:var(--sink-glass);--panel-strong:var(--sink-glass-strong);--panel-border:var(--sink-line);--text:var(--sink-text);--text-dim:var(--sink-muted);--text-faint:var(--sink-muted)}
-html[data-sink-accent]{--accent:var(--sink-accent)}
-</style>
 </head>
 <body>
 
@@ -365,6 +359,7 @@ html[data-sink-accent]{--accent:var(--sink-accent)}
   <input type="file" id="imgFileInput" accept="image/*" />
   <input type="file" id="bgFileInput" accept="image/*" />
 
+<script src="config.js"></script>
 <script>
 /* =========================================================================
    SINK SLIDES — presentation editor module for SinkOS
@@ -376,13 +371,13 @@ html[data-sink-accent]{--accent:var(--sink-accent)}
 
 // ---- CONFIG: fill these in to match your SinkOS Supabase project ----
 const CONFIG = {
-  SUPABASE_URL: "https://okknkixdbjsnqrwlfgzn.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_0Axc0hmKuwVwVWD7tyIwKA_mZr7QJst",
+  SUPABASE_URL: window.SINKOS_CONFIG.SUPABASE_URL,
+  SUPABASE_ANON_KEY: window.SINKOS_CONFIG.SUPABASE_PUBLISHABLE_KEY,
   SINKOS_AUTH_BASE: "https://ravda-boeing.github.io/SinkOSAuth/",
   STORAGE_BUCKET: "presentation-assets"
 };
 
-const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_PUBLISHABLE_KEY);
+const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
 
 let currentUser = null;
 let deck = null;          // { id, title, slides: [...] } — currently open presentation

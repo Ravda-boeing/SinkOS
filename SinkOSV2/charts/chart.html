@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="../sinkos-theme.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sink Charts — SinkOS</title>
@@ -15,13 +14,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <!-- Supabase client -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<style id="sink-theme-map">
-/* SinkOS shared theme (see sinkos-theme.js). Chart series colours are left alone. */
-html[data-sink-theme]{--bg:var(--sink-bg2);--bg-grid-line:color-mix(in srgb,var(--sink-line) 35%,transparent);--panel:var(--sink-surface);--panel-raised:var(--sink-surface-2);--border:var(--sink-line);--border-soft:var(--sink-line);--text:var(--sink-text);--text-muted:var(--sink-muted);--text-faint:var(--sink-muted);--amber-dim:color-mix(in srgb,var(--amber) 55%,var(--sink-surface-2));--blue-dim:color-mix(in srgb,var(--blue) 40%,var(--sink-surface-2))}
-html[data-sink-theme] .topbar{background:color-mix(in srgb,var(--sink-surface) 82%,transparent)}
-html[data-sink-theme="aero"]{--amber:#c27f0a}
-html[data-sink-accent]{--blue:var(--sink-accent)}
-</style>
 </head>
 <body>
 
@@ -200,6 +192,7 @@ html[data-sink-accent]{--blue:var(--sink-accent)}
 <div id="toast"></div>
 
 <script src="../security-monitor.js"></script>
+<script src="../config.js"></script>
 <script src="auth.js"></script>
 <script src="app.js"></script>
 </body>

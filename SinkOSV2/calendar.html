@@ -67,13 +67,14 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
 // ---- CONFIG: copy these two values and the gate from Sink Writer ----
-const SUPABASE_URL='https://okknkixdbjsnqrwlfgzn.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_0Axc0hmKuwVwVWD7tyIwKA_mZr7QJst';
+const SUPABASE_URL = window.SINKOS_CONFIG.SUPABASE_URL;
+const SUPABASE_KEY = window.SINKOS_CONFIG.SUPABASE_PUBLISHABLE_KEY;
 const LOCK_URL='lockscreen.html'; // path/URL of your lockscreen
 // --------------------------------------------------------------------
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=s=>document.querySelector(s);
 const COLORS=['#2b9fe8','#3cc46b','#f2a516','#e8546a','#8a63d2'];
 let ev=[],up=[],view='month',cur=new Date(),user=null,editing=null;
