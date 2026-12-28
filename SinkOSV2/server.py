@@ -353,7 +353,8 @@ async def chat_upload(
 
         history = []
 
-        for msg in active_sessionsrole = (
+        for msg in active_sessions[cache_key]:
+            role = (
                 "model"
                 if msg["role"] == "assistant"
                 else "user"
